@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "allure-testops-mcp",
   "display_name": "Allure TestOps MCP",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Allure TestOps for AI assistants: test cases, launches, results, defects and test plans.",
   "long_description": "Connects Claude, Cursor and other MCP clients to an Allure TestOps instance through its API. The assistant can find and edit test cases, triage launches and failed results, manage defects, test plans, releases and dashboards. Ships a backup/restore CLI as well.",
   "author": {

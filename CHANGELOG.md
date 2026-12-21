@@ -6,19 +6,28 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-22
+
 ### Added
 
 - **API update process** (`CONTRIBUTING.md`): `npm run api:save` stores the OpenAPI spec of an instance by version, `npm run api:diff` compares two versions and lists the affected MCP tools. It replaces `scripts/compare-api-versions.py`, which needed a hand-made endpoint list and did not compare schemas.
-- Integration tests for the defect tools and `export_launch_csv`.
+- Integration tests for `export_launch_csv` and for the defect, scenario step, release, shared step and dashboard tools.
+- `mcpName` in `package.json`, required to publish the server to the MCP Registry.
+
+### Fixed
+
+- **`set_release_tags` was described as replacing the tag list.** The server only adds tags and has no API to remove them from a release. The description and docs now say so.
+- `create_test_result` had no description of its payload. It now lists the required fields, including `testCaseId`: the server answers 500 without it.
 
 ### Changed
 
-- **`supportedApiVersion` bumped to `26.4.1.3`.** No tool needed a change. Launch responses now include `closedDate`.
+- **`supportedApiVersion` bumped to `26.4.1.3`.** No tool needed a code change. Launch responses now include `closedDate`.
 
 ### Verified
 
 - Diff of the 26.3.1.3 → 26.4.1.3 specs: 57 endpoints added, 7 removed, none of the removed ones used here. 12 endpoints used by the tools changed, 7 of them only in the response.
 - The 26.4.1.3 spec documents `POST /api/defect` without `projectId`, `matcher` and `linkIssue`, but the server still requires `projectId`, saves `matcher` and processes `linkIssue`. The documented `externalIssue` is ignored there. `create_defect` therefore stays as it was.
+- Backup round trip on a live 26.4.1.3 instance: `dump`, `restore` into an empty project and a second `dump` gave equivalent backups.
 
 ## [1.9.0] - 2026-10-30
 

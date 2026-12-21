@@ -26,7 +26,7 @@ docker build -t allure-testops-mcp .
 ### Build with Version Tag
 
 ```bash
-docker build -t allure-testops-mcp:1.9.0 -t allure-testops-mcp .
+docker build -t allure-testops-mcp:1.9.1 -t allure-testops-mcp .
 ```
 
 ## Running the Container
@@ -255,7 +255,7 @@ docker run -it --rm \
    docker scout cves allure-testops-mcp
    ```
 4. **Keep images updated**: Rebuild regularly to get security updates of the base image
-5. **Use specific tags**: Tag builds with the version (`allure-testops-mcp:1.9.0`) instead of relying on `:latest`
+5. **Use specific tags**: Tag builds with the version (`allure-testops-mcp:1.9.1`) instead of relying on `:latest`
 
 ## Updating the Image
 

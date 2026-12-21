@@ -41,7 +41,9 @@ const getTestResult = zodTool("get_test_result", "Get a test result by ID.",
   z.object({ id: coerceInt().describe("Test result ID. Must be an integer, not a string.") }),
 );
 
-const createTestResult = zodTool("create_test_result", "Create a new test result.",
+const createTestResult = zodTool("create_test_result",
+  "Create a new test result in a launch. payload fields: launchId, testCaseId, name, status (all required), message, trace. " +
+  "Without testCaseId the server answers 500. The status is final: resolve_test_result cannot change it later.",
   z.object({ payload: coerceObject() }),
 );
 

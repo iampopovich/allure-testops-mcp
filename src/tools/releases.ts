@@ -97,12 +97,13 @@ const listReleaseTags = zodTool("list_release_tags", "List tags attached to a re
 );
 
 const setReleaseTags = zodTool("set_release_tags",
-  "Replace the tag set of a release. Accepts tag names as strings or { id, name } objects. " +
-  "This REPLACES all existing tags — read list_release_tags first and send the merged list to append.",
+  "Add tags to a release. Accepts tag names as strings or { id, name } objects. " +
+  "Existing tags are KEPT: the server only adds, and its API has no way to remove a tag from a release. " +
+  "The response lists only the tags you sent — read the full set with list_release_tags.",
   z.object({
     releaseId: idSchema("Release"),
     tags: coerceArray(releaseTagSchema).describe(
-      'Tags to set, e.g. ["rc1", "hotfix"] or [{ "name": "rc1" }].',
+      'Tags to add, e.g. ["rc1", "hotfix"] or [{ "name": "rc1" }].',
     ),
   }),
 );

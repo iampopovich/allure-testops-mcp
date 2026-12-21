@@ -41,6 +41,32 @@ describe.skipIf(!integrationEnabled)("defect and launch export tools integration
     expect(asArrayContent(similar).map(pickId)).toContain(testResultId);
   });
 
+  it("apply_defect_matchers links results by the automation rule", async () => {
+    const otherLaunch = pickId(await callTool("create_launch", { payload: { name: uniqueName("it-matcher-launch"), projectId } })) as number;
+    try {
+      const matching = pickId(await callTool("create_test_result", {
+        payload: { launchId: otherLaunch, testCaseId, name: uniqueName("it-matching"), status: "failed", message },
+      }));
+      const other = pickId(await callTool("create_test_result", {
+        payload: { launchId: otherLaunch, testCaseId, name: uniqueName("it-other"), status: "failed", message: "something else" },
+      }));
+      await callTool("apply_defect_matchers", { id: otherLaunch });
+      const linked = async () => asArrayContent(await callTool("get_defect_test_results", { id: defectId })).map(pickId);
+      await expect.poll(linked, { timeout: 15000 }).toContain(matching);
+      expect(await linked()).not.toContain(other);
+    } finally {
+      await callSafe("delete_launch", { id: otherLaunch });
+    }
+  });
+
+  // A successful link needs an issue tracker, which a test instance does not have.
+  it("link_issue_to_defect reports an unknown integration, unlink_issue_from_defect accepts a defect without an issue", async () => {
+    await expect(callTool("link_issue_to_defect", { id: defectId, payload: { integrationId: 999999, name: "IT-1" } }))
+      .rejects.toThrow(/999999/);
+    await callTool("unlink_issue_from_defect", { id: defectId });
+    expect(pickId(await callTool("get_defect", { id: defectId }))).toBe(defectId);
+  });
+
   it("link_defect_to_test_results links the result", async () => {
     await callTool("link_defect_to_test_results", { projectId, launchId, defectId, testResultIds: [testResultId] });
     // Linking is asynchronous.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-30T04:51:48.214Z",
+  "generatedAt": "2026-12-21T22:29:10.694Z",
   "totalTools": 117,
   "categories": [
     {
@@ -1742,7 +1742,7 @@
         },
         {
           "name": "create_test_result",
-          "description": "Create a new test result.",
+          "description": "Create a new test result in a launch. payload fields: launchId, testCaseId, name, status (all required), message, trace. Without testCaseId the server answers 500. The status is final: resolve_test_result cannot change it later.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -2548,7 +2548,7 @@
         },
         {
           "name": "set_release_tags",
-          "description": "Replace the tag set of a release. Accepts tag names as strings or { id, name } objects. This REPLACES all existing tags — read list_release_tags first and send the merged list to append.",
+          "description": "Add tags to a release. Accepts tag names as strings or { id, name } objects. Existing tags are KEPT: the server only adds, and its API has no way to remove a tag from a release. The response lists only the tags you sent — read the full set with list_release_tags.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -2579,7 +2579,7 @@
                     "type": "string"
                   }
                 ],
-                "description": "Tags to set, e.g. [\"rc1\", \"hotfix\"] or [{ \"name\": \"rc1\" }]."
+                "description": "Tags to add, e.g. [\"rc1\", \"hotfix\"] or [{ \"name\": \"rc1\" }]."
               }
             },
             "required": [

@@ -89,7 +89,7 @@ Move the release along its workflow — resolve the status id first:
 - `add_launch_to_release`, `remove_launch_from_release`, `update_release_test_case_selection`
   and `create_release_from_test_cases` return a task info object (`{ releaseId, taskId }`);
   statistics are recalculated asynchronously, so re-read `get_release_statistic` after a moment.
-- `set_release_tags` replaces the whole tag set. Read `list_release_tags` first and send the
-  merged list if you want to append.
+- `set_release_tags` only adds tags: existing ones are kept, and the API has no way to remove a tag
+  from a release. Read the full set with `list_release_tags`.
 - Launches can also be bound to a release at creation time (`create_launch` payload field
   `releases: [{ "id": 12 }]`) or when running a test plan (`run_test_plan` payload field `releaseId`).
