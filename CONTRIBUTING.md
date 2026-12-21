@@ -49,6 +49,31 @@ Optional API smoke verification:
 npm run test:integration
 ```
 
+## Updating to a New Allure TestOps Version
+
+The weekly `api-version-check` workflow opens an issue when a new release is published. Then:
+
+1. Save the spec of an instance that already runs the new version. Set `ALLURE_TESTOPS_URL` in `.env` (see `.env.example`) once, or pass the URL or a downloaded JSON file as an argument. Without either, `demo.testops.cloud` is used. No token is needed:
+
+   ```bash
+   npm run api:save                  # ALLURE_TESTOPS_URL
+   npm run api:save -- https://your-instance.testops.cloud
+   ```
+
+2. Compare it with the previous version:
+
+   ```bash
+   npm run api:diff                  # two latest saved versions
+   npm run api:diff -- 26.3.1.3-sb 26.4.1.3
+   ```
+
+   The report names the MCP tools behind every changed endpoint. Work through `BROKEN`, `DEPRECATED` and `REVIEW`; `INFO` means only the response changed.
+
+3. Check the listed tools on a live instance with `npm run test:integration` before editing them: the spec is sometimes wrong about what the server accepts.
+4. Bump `supportedApiVersion` in `package.json` and add a CHANGELOG entry.
+
+Specs are stored as `<version>.json` in `~/.local/share/allure-testops-mcp/api-specs` (override with `ALLURE_API_SPECS_DIR`), not in the repository.
+
 ## Branch Protection (Maintainers)
 
 To enforce review and quality gates on the default branch:

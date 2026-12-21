@@ -2,7 +2,7 @@
   "name": "allure-testops-mcp",
   "version": "1.9.0",
   "mcpName": "io.github.iampopovich/allure-testops-mcp",
-  "supportedApiVersion": "26.3.1.2",
+  "supportedApiVersion": "26.4.1.3",
   "description": "Allure TestOps for AI assistants: test cases, launches, results, defects and test plans.",
   "type": "module",
   "main": "dist/index.js",
@@ -22,6 +22,9 @@
     "test": "vitest run",
     "test:integration": "vitest run",
     "docs:user-flows": "tsx scripts/generate-user-flows.ts",
+    "api:save": "tsx --env-file-if-exists=.env scripts/api-spec.ts save",
+    "api:list": "tsx scripts/api-spec.ts list",
+    "api:diff": "tsx scripts/api-spec.ts diff",
     "backup": "tsx src/cli/backup.ts dump",
     "restore": "tsx src/cli/backup.ts restore",
     "backup:compare": "tsx src/cli/backup.ts compare"

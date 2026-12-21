@@ -1,13 +1,10 @@
 import { TokenManager } from "../../src/auth.js";
 import { AllureApiClient } from "../../src/client.js";
-import { createLaunchTools } from "../../src/tools/launches.js";
-import { createTestCaseTools } from "../../src/tools/test-cases.js";
-import { createTestPlanTools } from "../../src/tools/test-plans.js";
-import { createTestResultTools } from "../../src/tools/test-results.js";
+import { buildToolRegistry } from "../../src/server-bootstrap.js";
 import type { ToolHandler } from "../../src/tools/types.js";
 
 type ToolArgs = Record<string, unknown>;
-type ToolMap = Record<string, ToolHandler>;
+type ToolMap = Map<string, ToolHandler>;
 type JsonRecord = Record<string, unknown>;
 
 interface IntegrationContext {
@@ -45,10 +42,6 @@ function parseProjectId(raw: string): number {
   return projectId;
 }
 
-function getHandlers(tools: ToolMap[]): ToolMap {
-  return Object.assign({}, ...tools);
-}
-
 function createContext(): IntegrationContext {
   const missing = getMissingRequiredEnv();
   if (missing.length > 0) {
@@ -64,18 +57,7 @@ function createContext(): IntegrationContext {
   const tokenManager = new TokenManager({ baseUrl, apiToken });
   const client = new AllureApiClient({ baseUrl, tokenManager, defaultProjectId: projectId });
 
-  const testCases = createTestCaseTools(client);
-  const launches = createLaunchTools(client);
-  const testResults = createTestResultTools(client);
-  const testPlans = createTestPlanTools(client);
-
-  const handlers = getHandlers([
-    testCases.handlers,
-    launches.handlers,
-    testResults.handlers,
-    testPlans.handlers,
-  ]);
-
+  const { handlers } = buildToolRegistry(client);
   return { projectId, client, handlers };
 }
 
@@ -98,7 +80,7 @@ export async function callTool<T>(
   name: string,
   args: ToolArgs = {},
 ): Promise<T> {
-  const handler = getContext().handlers[name];
+  const handler = getContext().handlers.get(name);
   if (!handler) {
     throw new Error(`Unknown tool handler in integration setup: ${name}`);
   }

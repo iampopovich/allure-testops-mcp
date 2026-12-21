@@ -6,6 +6,20 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 ## [Unreleased]
 
+### Added
+
+- **API update process** (`CONTRIBUTING.md`): `npm run api:save` stores the OpenAPI spec of an instance by version, `npm run api:diff` compares two versions and lists the affected MCP tools. It replaces `scripts/compare-api-versions.py`, which needed a hand-made endpoint list and did not compare schemas.
+- Integration tests for the defect tools and `export_launch_csv`.
+
+### Changed
+
+- **`supportedApiVersion` bumped to `26.4.1.3`.** No tool needed a change. Launch responses now include `closedDate`.
+
+### Verified
+
+- Diff of the 26.3.1.3 → 26.4.1.3 specs: 57 endpoints added, 7 removed, none of the removed ones used here. 12 endpoints used by the tools changed, 7 of them only in the response.
+- The 26.4.1.3 spec documents `POST /api/defect` without `projectId`, `matcher` and `linkIssue`, but the server still requires `projectId`, saves `matcher` and processes `linkIssue`. The documented `externalIssue` is ignored there. `create_defect` therefore stays as it was.
+
 ## [1.9.0] - 2026-10-30
 
 ### Added
